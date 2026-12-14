@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Kto ide na tábor · Zábavný Parkour</title>
+<meta name="theme-color" content="#faf7f2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111'/%3E%3Ccircle cx='20' cy='32' r='7' fill='%23ff4fa3'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23ffd23f'/%3E%3Ccircle cx='44' cy='32' r='7' fill='%232e6bff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f2;--paper:#fff;--ink:#111;--ink2:#2b2b2b;--muted:#5f5c57;--line:#e7e2d9;--pink:#ff4fa3;--yellow:#ffd23f;--blue:#2e6bff;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+@media(min-width:768px){.wrap{padding:0 36px}}
+.display{font-family:Archivo,Inter,sans-serif;font-weight:900;font-stretch:118%;letter-spacing:-.03em;line-height:.95;margin:0}
+.stk{display:inline-block;font-family:Archivo,sans-serif;font-weight:800;font-stretch:110%;font-size:.92rem;padding:7px 13px;border-radius:10px;transform:rotate(-2.5deg);box-shadow:0 5px 0 rgba(17,17,17,.9)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:15px 24px;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .3s var(--ease),background .3s,color .3s}
+.btn:active{transform:scale(.97)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:var(--pink);color:var(--ink)}
+.btn-line{background:transparent;box-shadow:inset 0 0 0 2px var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.btn-sm{padding:10px 16px;font-size:.9rem}
+
+/* LOGIN */
+.gate{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:40px 20px;position:relative;overflow:hidden}
+.gate .blob{position:absolute;border-radius:50%;pointer-events:none}
+.gate .b1{width:340px;height:340px;background:var(--pink);top:-120px;right:-120px}
+.gate .b2{width:220px;height:220px;border-radius:44px;background:var(--yellow);bottom:-60px;left:-60px;transform:rotate(-14deg)}
+.gate .b3{width:180px;height:90px;border-radius:180px 180px 0 0;background:var(--blue);bottom:60px;right:8%}
+.card{position:relative;z-index:1;width:min(440px,100%);background:#fff;border-radius:32px;padding:34px 28px;box-shadow:0 40px 80px -40px rgba(17,17,17,.45);animation:in .8s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
+.card .stk{background:var(--yellow);margin-bottom:22px}
+.card h1{font-size:clamp(2.4rem,9vw,3.2rem);margin-bottom:12px}
+.card p{color:var(--muted);margin:0 0 24px}
+.lbl{display:block;font-weight:700;font-size:.9rem;margin-bottom:8px}
+.inp{width:100%;font:600 1.1rem Inter,sans-serif;color:var(--ink);background:var(--bg);border:2px solid transparent;border-radius:16px;padding:15px 16px;transition:border-color .25s,background .25s}
+.inp:focus{outline:none;border-color:var(--ink);background:#fff}
+.card .btn{width:100%;margin-top:14px;padding:17px}
+.gerr{display:none;margin-top:12px;color:#c41d63;font-weight:700;font-size:.92rem}
+.gerr.show{display:block}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.back{display:block;text-align:center;margin-top:18px;font-weight:600;font-size:.9rem;color:var(--muted)}
+
+/* APP */
+.app{display:none}
+.app.show{display:block}
+.top{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.85);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid rgba(0,0,0,.06)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Archivo,sans-serif;font-weight:800;font-stretch:112%}
+.dots{display:inline-flex;gap:3px}.dots i{width:9px;height:9px;border-radius:50%}
+.dots i:nth-child(1){background:var(--pink)}.dots i:nth-child(2){background:var(--yellow)}.dots i:nth-child(3){background:var(--blue)}
+.top-actions{display:flex;gap:8px;align-items:center}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;font-weight:700;color:var(--muted)}
+.live i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+@media(max-width:520px){.live span{display:none}}
+
+.head{padding:44px 0 26px}
+.head .stk{background:var(--pink);margin-bottom:16px}
+.head h1{font-size:clamp(2.6rem,10vw,5.4rem)}
+.head h1 .n{display:inline-block;background:var(--yellow);padding:0 .14em;border-radius:.12em;transform:rotate(-2deg)}
+.head p{color:var(--muted);margin:14px 0 0;font-size:1.05rem}
+
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:860px){.stats{grid-template-columns:repeat(4,1fr)}}
+.st{border-radius:24px;padding:20px;min-height:140px;display:flex;flex-direction:column;justify-content:space-between;animation:in .7s var(--ease) both}
+.st:nth-child(2){animation-delay:.06s}.st:nth-child(3){animation-delay:.12s}.st:nth-child(4){animation-delay:.18s}
+.st small{font-weight:800;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.st b{font-family:Archivo,sans-serif;font-weight:900;font-stretch:120%;font-size:2.8rem;line-height:1;letter-spacing:-.03em}
+.st b span{font-size:1.1rem;opacity:.6;letter-spacing:0}
+.st.pink{background:var(--pink)}.st.blue{background:var(--blue);color:#fff}.st.yellow{background:var(--yellow)}.st.ink{background:var(--ink);color:#fff}
+.mini{height:8px;border-radius:8px;background:rgba(255,255,255,.45);overflow:hidden;margin-top:10px}
+.st.blue .mini{background:rgba(255,255,255,.25)}
+.mini i{display:block;height:100%;width:0;background:var(--ink);border-radius:8px;transition:width 1.2s var(--ease)}
+.st.blue .mini i{background:var(--yellow)}
+.lv{display:flex;height:12px;border-radius:12px;overflow:hidden;margin-top:12px;background:rgba(255,255,255,.15)}
+.lv i{display:block;height:100%;transition:flex-grow 1s var(--ease)}
+.lv-legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.78rem;margin-top:8px;opacity:.85}
+.lv-legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--c)}
+
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:34px 0 18px}
+.tabs{display:flex;gap:6px;background:#efebe3;padding:5px;border-radius:999px}
+.tabs button{border:0;background:transparent;border-radius:999px;padding:9px 16px;font-weight:700;font-size:.9rem;cursor:pointer;transition:background .25s,color .25s}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.search{flex:1 1 220px;max-width:340px;position:relative}
+.search input{width:100%;font:500 .98rem Inter,sans-serif;border:2px solid transparent;background:#fff;border-radius:999px;padding:11px 16px 11px 40px;box-shadow:0 1px 0 var(--line)}
+.search input:focus{outline:none;border-color:var(--ink)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted)}
+
+.list{display:grid;gap:12px;padding-bottom:80px}
+@media(min-width:760px){.list{grid-template-columns:1fr 1fr}}
+.it{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;animation:in .6s var(--ease) both;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.it:hover{transform:translateY(-3px);box-shadow:0 20px 40px -26px rgba(17,17,17,.35)}
+.av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:900;font-stretch:115%;font-size:1.1rem;color:var(--ink)}
+.nm{font-family:Archivo,sans-serif;font-weight:850;font-stretch:112%;font-size:1.3rem;letter-spacing:-.015em;line-height:1.15;margin:2px 0 6px;word-break:break-word}
+.nm small{font-family:Inter,sans-serif;font-weight:600;font-size:.9rem;color:var(--muted);letter-spacing:0;margin-left:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;background:#f1eee8}
+.tag.t1{background:var(--pink)}.tag.t2{background:var(--blue);color:#fff}
+.when{font-size:.8rem;color:var(--muted);margin-top:8px}
+.note{grid-column:1 / -1;position:relative;background:#f4f1eb;border-radius:18px 18px 18px 6px;padding:12px 14px;font-size:.98rem;color:var(--ink2);white-space:pre-wrap;word-break:break-word}
+.note::before{content:"Poznámka";display:block;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.new{position:absolute;top:-10px;right:16px;background:var(--yellow);font-family:Archivo,sans-serif;font-weight:900;font-size:.78rem;padding:5px 10px;border-radius:8px;transform:rotate(3deg);box-shadow:0 4px 0 var(--ink)}
+.empty{grid-column:1 / -1;text-align:center;padding:60px 20px;color:var(--muted);background:#fff;border-radius:24px;border:1px dashed var(--line)}
+.empty b{display:block;font-family:Archivo,sans-serif;font-weight:900;font-stretch:115%;font-size:1.6rem;color:var(--ink);margin-bottom:6px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-weight:700;padding:13px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:all .4s var(--ease);z-index:50;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.skel{height:150px;border-radius:24px;background:linear-gradient(90deg,#efebe3,#f7f4ee,#efebe3);background-size:200% 100%;animation:sk 1.2s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<main class="gate" id="gate">
+  <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div><div class="blob b3" aria-hidden="true"></div>
+  <form class="card" id="login" novalidate>
+    <span class="stk">Len pre VIP kamošov</span>
+    <h1 class="display">Kto ide na tábor?</h1>
+    <p>Zoznam prihlásených je tajný. Zadaj kód, ktorý ti poslal Maroš.</p>
+    <label class="lbl" for="kod">Tajný kód</label>
+    <input class="inp" id="kod" name="kod" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="napr. slovo-slovo-123456">
+    <button class="btn btn-ink" type="submit" id="go">Vstúpiť →</button>
+    <div class="gerr" id="gerr" role="alert">Zlý kód. Pýtaj si ho od Maroša.</div>
+    <a class="back" href="../">← Späť na stránku tábora</a>
+  </form>
+</main>
+
+<!-- APP -->
+<div class="app" id="app">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>zábavný parkour</a>
+      <div class="top-actions">
+        <span class="live" title="Obnovuje sa každých 20 sekúnd"><i></i><span>Naživo</span></span>
+        <button class="btn btn-line btn-sm" id="logout" type="button">Odhlásiť</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="head">
+      <span class="stk">Prísne tajné</span>
+      <h1 class="display">Na tábor ide <span class="n" id="total">0</span> <span id="ludi">ľudí</span>.</h1>
+      <p id="sub">Načítavam prihlášky…</p>
+    </section>
+
+    <section class="stats" aria-label="Štatistiky">
+      <div class="st pink"><small>Turnus 01 · júl</small><div><b id="s1">0<span> / 24</span></b><div class="mini"><i id="m1"></i></div></div></div>
+      <div class="st blue"><small>Turnus 02 · august</small><div><b id="s2">0<span> / 24</span></b><div class="mini"><i id="m2"></i></div></div></div>
+      <div class="st yellow"><small>Priemerný vek</small><b id="avg">–</b></div>
+      <div class="st ink"><small>Úroveň</small><div><div class="lv" id="lv"><i style="background:var(--yellow);flex-grow:1"></i><i style="background:var(--pink);flex-grow:1"></i><i style="background:var(--blue);flex-grow:1"></i></div><div class="lv-legend"><span style="--c:var(--yellow)" id="l1">Začiatočníci 0</span><span style="--c:var(--pink)" id="l2">Mierne 0</span><span style="--c:var(--blue)" id="l3">Pokročilí 0</span></div></div></div>
+    </section>
+
+    <div class="tools">
+      <div class="tabs" role="group" aria-label="Filter turnusu">
+        <button type="button" data-f="all" aria-pressed="true">Všetci</button>
+        <button type="button" data-f="turnus-1" aria-pressed="false">Júl</button>
+        <button type="button" data-f="turnus-2" aria-pressed="false">August</button>
+      </div>
+      <label class="search"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Hľadať</span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Hľadať meno alebo poznámku"></label>
+    </div>
+
+    <section class="list" id="list" aria-live="polite">
+      <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const URL_ = 'https://vrfihmmnmlxeysuyetnt.supabase.co/rest/v1/rpc/prihlasky_pre_kamosov';
+  const KEY = 'sb_publishable_cT_AcH-TjKd8U2wpIIr7Hg_yPtUOQxD';
+  const STORE = 'zp-kod';
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const LEVEL = { 'zaciatocnik': 'Začiatočník', 'mierne-pokrocily': 'Mierne pokročilý', 'pokrocily': 'Pokročilý' };
+  const COLORS = ['#ff4fa3', '#ffd23f', '#2e6bff', '#ffb3d6', '#ffe58a', '#9db8ff'];
+  let code = null, rows = [], filter = 'all', query = '', lastCount = null, timer = null;
+
+  async function fetchRows(k) {
+    const res = await fetch(URL_, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ kod: k }) });
+    if (res.status === 403 || res.status === 401) throw new Error('bad');
+    if (!res.ok) throw new Error('net');
+    return res.json();
+  }
+
+  /* login */
+  const gate = $('#gate'), app = $('#app'), login = $('#login'), gerr = $('#gerr'), go = $('#go'), inp = $('#kod');
+  login.addEventListener('submit', async e => {
+    e.preventDefault();
+    const k = inp.value.trim().toLowerCase();
+    if (!k) { inp.focus(); return; }
+    go.disabled = true; go.textContent = 'Overujem…'; gerr.classList.remove('show');
+    try { rows = await fetchRows(k); enter(k); }
+    catch (err) {
+      gerr.textContent = err.message === 'bad' ? 'Zlý kód. Pýtaj si ho od Maroša.' : 'Nepodarilo sa pripojiť. Skús to znova.';
+      gerr.classList.add('show'); login.classList.remove('shake'); void login.offsetWidth; login.classList.add('shake');
+    } finally { go.disabled = false; go.textContent = 'Vstúpiť →'; }
+  });
+
+  function enter(k) {
+    code = k; localStorage.setItem(STORE, k);
+    gate.style.display = 'none'; app.classList.add('show');
+    lastCount = rows.length; render();
+    clearInterval(timer); timer = setInterval(refresh, 20000);
+  }
+  $('#logout').addEventListener('click', () => {
+    localStorage.removeItem(STORE); clearInterval(timer); code = null;
+    app.classList.remove('show'); gate.style.display = ''; inp.value = ''; inp.focus();
+  });
+
+  async function refresh() {
+    if (!code || document.hidden) return;
+    try {
+      const fresh = await fetchRows(code);
+      if (fresh.length > lastCount) toast(fresh.length - lastCount === 1 ? 'Nová prihláška!' : `${fresh.length - lastCount} nové prihlášky!`);
+      lastCount = fresh.length; rows = fresh; render();
+    } catch (err) { if (err.message === 'bad') $('#logout').click(); }
+  }
+  document.addEventListener('visibilitychange', refresh);
+
+  /* filters */
+  $$('.tabs button').forEach(b => b.addEventListener('click', () => {
+    filter = b.dataset.f; $$('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); render();
+  }));
+  $('#q').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); render(); });
+
+  /* helpers */
+  const initials = n => n.trim().split(/\s+/).slice(0, 2).map(s => s[0] || '').join('').toUpperCase();
+  const color = n => COLORS[[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
+  function ago(d) {
+    const s = (Date.now() - new Date(d)) / 1000;
+    if (s < 60) return 'práve teraz';
+    if (s < 3600) return `pred ${Math.floor(s / 60)} min`;
+    if (s < 86400) return `pred ${Math.floor(s / 3600)} h`;
+    const days = Math.floor(s / 86400);
+    return days === 1 ? 'včera' : `pred ${days} dňami`;
+  }
+  const ludi = n => n === 1 ? 'človek' : n >= 2 && n <= 4 ? 'ľudia' : 'ľudí';
+  function countUp(el, to) {
+    const from = Number(el.dataset.v || 0); el.dataset.v = to;
+    if (from === to) { el.textContent = to; return; }
+    const t0 = performance.now();
+    (function f(t) { const p = Math.min((t - t0) / 700, 1); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0);
+  }
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function render() {
+    const n = rows.length;
+    countUp($('#total'), n); $('#ludi').textContent = ludi(n);
+    $('#sub').textContent = n ? `Posledná prihláška ${ago(rows[0].created_at)}. Zoznam sa obnovuje sám.` : 'Zatiaľ nikto. Pošli ľuďom odkaz na tábor.';
+    const t1 = rows.filter(r => r.turnus === 'turnus-1').length, t2 = rows.filter(r => r.turnus === 'turnus-2').length;
+    $('#s1').firstChild.textContent = t1; $('#s2').firstChild.textContent = t2;
+    $('#m1').style.width = Math.min(100, t1 / 24 * 100) + '%'; $('#m2').style.width = Math.min(100, t2 / 24 * 100) + '%';
+    $('#avg').textContent = n ? (rows.reduce((a, r) => a + r.vek, 0) / n).toFixed(1).replace('.', ',') : '–';
+    const lc = ['zaciatocnik', 'mierne-pokrocily', 'pokrocily'].map(l => rows.filter(r => r.uroven === l).length);
+    $$('#lv i').forEach((i, k) => i.style.flexGrow = n ? lc[k] : 1);
+    $('#l1').textContent = `Začiatočníci ${lc[0]}`; $('#l2').textContent = `Mierne ${lc[1]}`; $('#l3').textContent = `Pokročilí ${lc[2]}`;
+
+    const list = $('#list'); list.textContent = '';
+    const shown = rows.filter(r => (filter === 'all' || r.turnus === filter) &&
+      (!query || r.meno.toLowerCase().includes(query) || (r.poznamka || '').toLowerCase().includes(query)));
+    if (!shown.length) {
+      const e = el('div', 'empty'); e.append(el('b', null, n ? 'Nikto taký tu nie je' : 'Zatiaľ prázdno'), el('span', null, n ? 'Skús iný filter alebo hľadanie.' : 'Prvé prihlášky sa tu ukážu automaticky.'));
+      list.append(e); return;
+    }
+    shown.forEach((r, i) => {
+      const it = el('article', 'it'); it.style.animationDelay = Math.min(i * 40, 400) + 'ms';
+      if (Date.now() - new Date(r.created_at) < 864e5) it.append(el('span', 'new', 'NOVÉ'));
+      const av = el('div', 'av', initials(r.meno)); av.style.background = color(r.meno); av.setAttribute('aria-hidden', 'true');
+      const body = el('div');
+      const nm = el('div', 'nm', r.meno); nm.append(el('small', null, `${r.vek} r.`));
+      const tags = el('div', 'tags');
+      tags.append(el('span', 'tag ' + (r.turnus === 'turnus-1' ? 't1' : 't2'), r.turnus === 'turnus-1' ? 'Júl' : 'August'), el('span', 'tag', LEVEL[r.uroven] || r.uroven));
+      body.append(nm, tags, el('div', 'when', ago(r.created_at)));
+      it.append(av, body);
+      if (r.poznamka) it.append(el('div', 'note', r.poznamka));
+      list.append(it);
+    });
+  }
+
+  function toast(t) { const x = $('#toast'); x.textContent = t; x.classList.add('show'); setTimeout(() => x.classList.remove('show'), 2600); }
+
+  /* auto-login: #kod=... in link, or remembered code */
+  const fromHash = new URLSearchParams(location.hash.slice(1)).get('kod');
+  if (fromHash) history.replaceState(null, '', location.pathname + location.search);
+  const saved = fromHash || localStorage.getItem(STORE);
+  if (saved) {
+    fetchRows(saved).then(r => { rows = r; enter(saved); }).catch(() => { localStorage.removeItem(STORE); inp.focus(); });
+  } else inp.focus();
+})();
+</script>
+</body>
+</html>
